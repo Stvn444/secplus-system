@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECPLUS.SYS — CompTIA Security+ Neo-Swiss Study System (SY0-801 / SY0-701)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sys-shell">
+    <!-- TOP NEO-SWISS INDEX BAR -->
+    <header class="sys-header">
+      <div class="sys-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">SECPLUS.SYS</span>
+        <span class="sys-meta" id="headerTrackMeta">[SY0-801]</span>
+      </div>
+
+      <nav class="header-nav" id="navList" aria-label="Primary">
+        <button class="hdr-btn active" data-view="dashboard">01 / INDEX</button>
+        <button class="hdr-btn" data-view="study">02 / DOSSIER <span class="hdr-badge" id="badgeTopics">0%</span></button>
+        <button class="hdr-btn" data-view="flashcards">03 / DECK <span class="hdr-badge signal" id="badgeDue">0</span></button>
+        <button class="hdr-btn" data-view="quiz">04 / EXAM SIM <span class="hdr-badge" id="badgeQuiz">0%</span></button>
+        <button class="hdr-btn" data-view="pbq">05 / PBQ LABS <span class="hdr-badge" id="badgePbq">0/6</span></button>
+        <button class="hdr-btn" data-view="reference">06 / SPEC &amp; DRILL</button>
+        <button class="hdr-btn" data-view="cram">07 / CRAM <span class="hdr-badge" id="badgeCram">0</span></button>
+      </nav>
+
+      <div class="header-right">
+        <div class="hdr-seg" id="examTrackToggle" title="Switch CompTIA Security+ exam version">
+          <button class="hdr-seg-btn active" data-track="801">801</button>
+          <button class="hdr-seg-btn" data-track="701">701</button>
+        </div>
+        <div class="hdr-seg" id="themeToggle" title="Switch Neo-Swiss surface theme">
+          <button class="hdr-seg-btn active" data-theme-set="paper">PAPER</button>
+          <button class="hdr-seg-btn" data-theme-set="white">WHITE</button>
+          <button class="hdr-seg-btn" data-theme-set="dark">DARK</button>
+        </div>
+        <div class="hdr-readout" id="sidebarScore" title="Estimated scaled score (750 required to pass)">EST 450/900</div>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE STAGE -->
+    <main class="sys-stage">
+      <!-- VIEW 1: DASHBOARD / INDEX -->
+      <section class="view active" id="view-dashboard">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">01 / MISSION INDEX · COMPTIA SECURITY+ CERTIFICATION SYSTEM</div>
+            <h1 class="display-title">PASS SECURITY+ <span class="display-muted" id="trackTitleTag">SY0-801</span></h1>
+            <p class="lead-copy" id="trackHint">V8 (Launched Nov 2026) · 5 Domains · Max 90 Questions · 90 Min · Passing Target: 750 / 900</p>
+          </div>
+          <div class="sheet-actions">
+            <div class="field-box">
+              <label for="examDateInput" class="micro-label">TARGET EXAM DATE</label>
+              <input type="date" id="examDateInput" class="sys-input" />
+            </div>
+            <button class="sys-btn invert" id="launchMainExamTopBtn">LAUNCH MAIN EXAM →</button>
+          </div>
+        </div>
+
+        <!-- MAIN PASSING EXAM BANNER (ONE-CLICK ADAPTIVE GAUNTLET) -->
+        <div class="panel gauntlet-panel">
+          <div class="panel-head">
+            <span class="panel-title">★ MAIN PASSING EXAM — ADAPTIVE CERTIFICATION GAUNTLET</span>
+            <span class="spec-tag signal" id="gauntletStatusBadge">0 / 3 PASS LOCKS (NEED ≥780)</span>
+          </div>
+          <div class="panel-body gauntlet-body">
+            <div class="gauntlet-copy">
+              <div class="gauntlet-title">DRILL THIS ONE EXAM EVERY SESSION UNTIL YOU HIT 3× PASSES IN A ROW</div>
+              <p class="lead-copy">
+                Builds a fresh <strong>35-question, 35-minute</strong> exam weighted to official <span id="gauntletTrackLabel">SY0-801</span> percentages. Automatically pulls your missed &amp; unseen questions first and shuffles option order every run so you master concepts—not letter positions.
+              </p>
+              <div class="pass-locks" id="gauntletLocks">
+                <div class="lock-slot">PASS 01 · ≥780</div>
+                <div class="lock-slot">PASS 02 · ≥780</div>
+                <div class="lock-slot">PASS 03 · ≥780</div>
+              </div>
+              <div class="gauntlet-history" id="gauntletHistoryLine">NO MAIN EXAM RUNS LOGGED YET — LAUNCH YOUR FIRST BASELINE RUN.</div>
+            </div>
+            <div class="gauntlet-cta">
+              <button class="sys-btn signal-fill full" id="launchMainExamBtn">LAUNCH MAIN EXAM (35Q · 35M) →</button>
+              <button class="sys-btn full" id="quickDrillBtn">10Q WEAKEST-DOMAIN WARMUP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI STRIP -->
+        <div class="kpi-strip">
+          <div class="kpi-cell accent-cell">
+            <div class="micro-label">01. EST. SCALED SCORE</div>
+            <div class="kpi-big"><span id="kpiScore">450</span><span class="kpi-denom">/900</span></div>
+            <div class="meter-bar">
+              <div class="meter-fill" id="sidebarScoreBar" style="width: 44%"></div>
+              <div class="meter-pass" title="Passing score: 750"></div>
+            </div>
+            <div class="kpi-foot" id="kpiScoreStatus">TARGET 750 TO PASS</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="micro-label">02. QUIZ ACCURACY</div>
+            <div class="kpi-big" id="kpiAccuracy">0%</div>
+            <div class="kpi-foot" id="kpiAnswered">0 / 60 QUESTIONS LOGGED</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="micro-label">03. SPACED DECK</div>
+            <div class="kpi-big"><span id="kpiCards">0</span><span class="kpi-denom" id="kpiCardsTotal">/75</span></div>
+            <div class="kpi-foot" id="kpiDueText">0 DUE TODAY</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="micro-label">04. COUNTDOWN / PBQS</div>
+            <div class="kpi-big" id="kpiDaysLeft">28D</div>
+            <div class="kpi-foot" id="kpiStreak">STREAK: 1D · 0/4 PBQS PASSED</div>
+          </div>
+        </div>
+
+        <!-- 2-COL MATRIX -->
+        <div class="grid-2col">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">A / DOMAIN WEIGHTS &amp; MASTERY</span>
+              <span class="panel-meta">LIVE TRACK SYNC</span>
+            </div>
+            <div class="panel-body">
+              <div id="domainBreakdown" class="domain-list"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">B / EXAM PROTOCOL &amp; STRATEGY</span>
+              <span class="panel-meta">FIRST-TRY PLAYBOOK</span>
+            </div>
+            <div class="panel-body">
+              <ol class="protocol-list">
+                <li><strong>SKIP PBQS AT START:</strong> Flag the 2–5 hands-on PBQs immediately, finish all multiple-choice questions cleanly, then spend your final 20–25 min on PBQs.</li>
+                <li><strong>READ LAST SENTENCE FIRST:</strong> Hunt CompTIA qualifiers — <em>BEST</em>, <em>FIRST</em>, <em>MOST LIKELY</em>, <em>LEAST COST</em>.</li>
+                <li><strong>SY0-801 VS SY0-701:</strong> SY0-701 stays open through <strong>June 11, 2027</strong> (pairs directly with Professor Messer's free V7 playlist). SY0-801 adds AI security &amp; cloud/OT weight. Both grant the exact same Security+ cert.</li>
+                <li><strong>FREE VOUCHER CHECK:</strong> Call Indio Workforce Development Center <strong>(760) 863-2500</strong> for WIOA exam voucher funding before paying out of pocket.</li>
+              </ol>
+              <div class="action-row">
+                <button class="sys-btn" data-jump="flashcards">REVIEW DECK →</button>
+                <button class="sys-btn" data-jump="pbq">OPEN PBQ LABS →</button>
+                <button class="sys-btn" data-jump="reference">60S PORT BLITZ →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-WEEK ROADMAP -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">C / 4-WEEK SHIFT-FRIENDLY ROADMAP (35–45 MIN / DAY)</span>
+            <span class="panel-meta" id="roadmapProgressPill">0 / 16 MILESTONES</span>
+          </div>
+          <div class="weeks-matrix" id="roadmapGrid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: STUDY DOSSIER -->
+      <section class="view" id="view-study">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">02 / TECHNICAL DOSSIER · ALL 5 EXAM DOMAINS</div>
+            <h1 class="display-title">DOMAIN STUDY GUIDES</h1>
+            <p class="lead-copy">Structured exam specifications, mental models, and high-frequency CompTIA traps.</p>
+          </div>
+          <div class="sheet-actions">
+            <input type="search" id="studySearch" class="sys-input wide" placeholder="FILTER CONCEPTS (E.G. KERBEROS, ZERO TRUST, SQLI)..." />
+          </div>
+        </div>
+
+        <div class="strip-tabs" id="studyDomainTabs"></div>
+
+        <div class="dossier-grid">
+          <aside class="topic-index" id="topicList"></aside>
+          <article class="panel topic-reader" id="topicReader"></article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SPACED FLASHCARDS -->
+      <section class="view" id="view-flashcards">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">03 / SM-2 SPACED REPETITION · ACTIVE RECALL DECK</div>
+            <h1 class="display-title">MEMORY DECK</h1>
+            <p class="lead-copy">KEYS: <kbd>SPACE</kbd> FLIP · <kbd>1</kbd> AGAIN · <kbd>2</kbd> HARD · <kbd>3</kbd> GOOD · <kbd>4</kbd> EASY</p>
+          </div>
+          <div class="sheet-actions">
+            <select id="fcFilter" class="sys-input">
+              <option value="due">DUE FOR REVIEW</option>
+              <option value="all">ALL CARDS</option>
+              <option value="d1">DOMAIN 1.0: GENERAL SECURITY</option>
+              <option value="d2">DOMAIN 2.0: THREATS &amp; ATTACKS</option>
+              <option value="d3">DOMAIN 3.0: ARCHITECTURE</option>
+              <option value="d4">DOMAIN 4.0: SECURITY OPERATIONS</option>
+              <option value="d5">DOMAIN 5.0: GOVERNANCE &amp; RISK</option>
+              <option value="ports">PORTS &amp; PROTOCOLS</option>
+              <option value="acronyms">EXAM ACRONYMS</option>
+              <option value="ai">SY0-801 AI SECURITY</option>
+            </select>
+            <button class="sys-btn" id="fcShuffleBtn">SHUFFLE</button>
+          </div>
+        </div>
+
+        <div class="deck-shell">
+          <div class="deck-meta-bar">
+            <span id="fcCounter">CARD 01 / 01</span>
+            <span id="fcDeckStats">0 MASTERED · 0 LEARNING</span>
+          </div>
+
+          <div class="flashcard" id="flashcard" tabindex="0">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="fc-bar">
+                  <span class="spec-tag" id="fcDomainTag">DOMAIN 1.0</span>
+                  <span class="spec-tag ghost" id="fcCategoryTag">CONCEPT</span>
+                </div>
+                <div class="fc-prompt" id="fcPrompt">LOADING...</div>
+                <div class="fc-foot">CLICK SPECIMEN OR PRESS [SPACE] TO INVERT</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="fc-bar">
+                  <span class="spec-tag invert" id="fcDomainTagBack">DOMAIN 1.0</span>
+                  <span class="spec-tag ghost" id="fcIntervalTag">NEW</span>
+                </div>
+                <div class="fc-answer" id="fcAnswer"></div>
+                <div class="fc-trick" id="fcTrick"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls" id="fcControls">
+            <button class="rate-btn again" data-rate="1"><strong>[1] AGAIN</strong><span>&lt;1 MIN</span></button>
+            <button class="rate-btn hard" data-rate="2"><strong>[2] HARD</strong><span>12 HRS</span></button>
+            <button class="rate-btn good" data-rate="3"><strong>[3] GOOD</strong><span>2 DAYS</span></button>
+            <button class="rate-btn easy" data-rate="4"><strong>[4] EASY</strong><span>5 DAYS</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PRACTICE & TIMED EXAM SIMULATOR -->
+      <section class="view" id="view-quiz">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">04 / SCENARIO ENGINE · COMPTIA EXAM SIMULATOR</div>
+            <h1 class="display-title">PRACTICE &amp; EXAM SIM</h1>
+            <p class="lead-copy">Scenario questions with distractor rationales, flagging, timer, and 100–900 scaled scoring.</p>
+          </div>
+        </div>
+
+        <!-- Quiz Setup -->
+        <div class="panel" id="quizSetup">
+          <div class="panel-head">
+            <span class="panel-title">CONFIGURE EXAMINATION SESSION</span>
+            <span class="panel-meta">ADAPTIVE SHUFFLE ACTIVE</span>
+          </div>
+          <div class="panel-body setup-grid">
+            <div>
+              <div class="micro-label">SELECT MODE</div>
+              <div class="mode-stack" id="quizModeGroup">
+                <button class="mode-card active" data-mode="gauntlet">
+                  <strong>★ MAIN PASSING EXAM (RECOMMENDED)</strong>
+                  <span>35 weighted questions · 35:00 timer · prioritizes missed &amp; unseen items · counts toward 3× ≥780 Pass Lock.</span>
+                </button>
+                <button class="mode-card" data-mode="study">
+                  <strong>01 / STUDY MODE</strong>
+                  <span>Immediate answer validation + full distractor breakdown after each question.</span>
+                </button>
+                <button class="mode-card" data-mode="exam">
+                  <strong>02 / CUSTOM TIMED EXAM</strong>
+                  <span>Custom domain &amp; length, flaggable navigator, 100–900 scaled report upon submit.</span>
+                </button>
+                <button class="mode-card" data-mode="missed">
+                  <strong>03 / MISSED QUESTIONS QUEUE</strong>
+                  <span id="missedCountLabel">Drill only items previously answered incorrectly.</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setup-col">
+              <div>
+                <label class="micro-label" for="quizDomainSelect">DOMAIN SCOPE</label>
+                <select id="quizDomainSelect" class="sys-input full">
+                  <option value="all">ALL 5 DOMAINS (EXAM WEIGHTED)</option>
+                  <option value="d1">DOMAIN 1.0 — GENERAL SECURITY CONCEPTS</option>
+                  <option value="d2">DOMAIN 2.0 — THREATS, VULNERABILITIES &amp; ATTACKS</option>
+                  <option value="d3">DOMAIN 3.0 — SECURITY ARCHITECTURE</option>
+                  <option value="d4">DOMAIN 4.0 — SECURITY OPERATIONS</option>
+                  <option value="d5">DOMAIN 5.0 — PROGRAM MANAGEMENT &amp; OVERSIGHT</option>
+                </select>
+              </div>
+              <div>
+                <label class="micro-label" for="quizLengthSelect">ITEM COUNT</label>
+                <select id="quizLengthSelect" class="sys-input full">
+                  <option value="10">10 QUESTIONS (QUICK SPRINT)</option>
+                  <option value="20" selected>20 QUESTIONS (FOCUSED DRILL)</option>
+                  <option value="35">35 QUESTIONS (HALF EXAM)</option>
+                  <option value="all">ALL MATCHING QUESTIONS</option>
+                </select>
+              </div>
+              <button class="sys-btn invert full" id="startQuizBtn">LAUNCH SESSION →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Quiz Runner -->
+        <div class="hidden" id="quizRunner">
+          <div class="quiz-bar">
+            <div class="quiz-bar-left">
+              <strong id="quizQNum">ITEM 01 / 35</strong>
+              <span class="spec-tag" id="quizQDomain">DOMAIN 1.0</span>
+              <span class="spec-tag signal hidden" id="quizNewTag">SY0-801</span>
+              <span class="spec-tag ghost" id="quizLiveScore">0✓ · 0✕</span>
+            </div>
+            <div class="quiz-bar-right">
+              <span class="timer-box hidden" id="quizTimer">35:00</span>
+              <button class="sys-btn sm hidden" id="pauseTimerBtn" title="Pause clock while reading Learn the Material">❚❚ PAUSE</button>
+              <button class="sys-btn sm" id="cramSaveQBtn" title="Bookmark this question to your Exam-Morning Cram Sheet">★ CRAM</button>
+              <button class="sys-btn sm" id="flagBtn">⚑ FLAG</button>
+              <button class="sys-btn sm signal-outline" id="quitQuizBtn">EXIT</button>
+            </div>
+          </div>
+
+          <div class="quiz-split">
+            <div class="panel">
+              <div class="panel-body">
+                <div class="question-stem" id="quizStem"></div>
+                <div class="options-list" id="quizOptions"></div>
+                <div class="submit-row" id="quizSubmitRow">
+                  <button class="sys-btn invert" id="submitAnswerBtn" disabled>SUBMIT ANSWER ✓</button>
+                  <span class="submit-hint" id="submitHint">SELECT AN OPTION, THEN SUBMIT TO CHECK &amp; LEARN</span>
+                </div>
+                <div class="explanation-box hidden" id="quizExplanation"></div>
+                <div class="learn-panel hidden" id="quizLearnPanel"></div>
+                <div class="quiz-footer-nav">
+                  <button class="sys-btn" id="prevQBtn">← PREV</button>
+                  <div class="quiz-nav-right">
+                    <button class="sys-btn invert" id="nextQBtn">NEXT →</button>
+                    <button class="sys-btn signal-fill hidden" id="finishExamBtn">FINISH &amp; SCORE EXAM ✓</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">NAVIGATOR</span>
+              </div>
+              <div class="panel-body">
+                <div class="nav-dots" id="quizNavDots"></div>
+                <div class="nav-legend">
+                  <span><i class="swatch current"></i> CURRENT</span>
+                  <span><i class="swatch pass"></i> CORRECT</span>
+                  <span><i class="swatch flagged"></i> WRONG / FLAGGED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="panel hidden" id="quizResults"></div>
+      </section>
+
+      <!-- VIEW 5: INTERACTIVE PBQ LABS -->
+      <section class="view" id="view-pbq">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">05 / PERFORMANCE-BASED QUESTIONS · HANDS-ON SIMULATIONS</div>
+            <h1 class="display-title">INTERACTIVE PBQ LABS</h1>
+            <p class="lead-copy">Practice firewall rules, raw SOC log triage, network zoning, and IR/control matrices.</p>
+          </div>
+        </div>
+
+        <div class="strip-tabs" id="pbqTabs">
+          <button class="strip-tab active" data-pbq="firewall">01 / FIREWALL ACL <span class="pbq-status" id="pbqStat-firewall">[ ]</span></button>
+          <button class="strip-tab" data-pbq="logs">02 / SOC LOG TRIAGE <span class="pbq-status" id="pbqStat-logs">[ ]</span></button>
+          <button class="strip-tab" data-pbq="arch">03 / NETWORK ZONES <span class="pbq-status" id="pbqStat-arch">[ ]</span></button>
+          <button class="strip-tab" data-pbq="ir">04 / IR &amp; CONTROLS <span class="pbq-status" id="pbqStat-ir">[ ]</span></button>
+          <button class="strip-tab" data-pbq="crypto">05 / PKI &amp; CRYPTO <span class="pbq-status" id="pbqStat-crypto">[ ]</span></button>
+          <button class="strip-tab" data-pbq="cli">06 / CLI FORENSICS <span class="pbq-status" id="pbqStat-cli">[ ]</span></button>
+        </div>
+
+        <div class="panel" id="pbqWorkspace"></div>
+      </section>
+
+      <!-- VIEW 6: SPEC REFERENCE & 60S DRILL -->
+      <section class="view" id="view-reference">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">06 / SPECIFICATION SHEET · PORTS, FORMULAS &amp; ACRONYMS</div>
+            <h1 class="display-title">SPEC &amp; 60S BLITZ</h1>
+            <p class="lead-copy">Instant lookup table plus a 60-second timed recall drill for ports and acronyms.</p>
+          </div>
+          <div class="sheet-actions">
+            <input type="search" id="refSearch" class="sys-input wide" placeholder="FILTER PORTS OR ACRONYMS (E.G. 636, SIEM, LDAP)..." />
+          </div>
+        </div>
+
+        <!-- 60-Second Speed Drill -->
+        <div class="panel drill-panel">
+          <div class="panel-head">
+            <span class="panel-title">⚡ 60-SECOND PORT &amp; ACRONYM SPEED BLITZ</span>
+            <div class="drill-controls">
+              <select id="drillType" class="sys-input compact">
+                <option value="ports">PORTS &amp; PROTOCOLS</option>
+                <option value="acronyms">EXAM ACRONYMS</option>
+                <option value="mixed">MIXED BLITZ</option>
+              </select>
+              <button class="sys-btn invert sm" id="startDrillBtn">START 60S BLITZ</button>
+            </div>
+          </div>
+          <div class="panel-body hidden" id="drillArena">
+            <div class="drill-hud">
+              <span>TIME: <strong id="drillTime">60S</strong></span>
+              <span>SCORE: <strong id="drillScore">0</strong></span>
+              <span>HIGH SCORE: <strong id="drillBest">0</strong></span>
+            </div>
+            <div class="drill-prompt" id="drillPrompt">PORT 443?</div>
+            <div class="drill-options" id="drillOptions"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Risk Math Calculator & Problem Generator -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">∑ QUANTITATIVE RISK LAB (SLE / ALE / COST-BENEFIT)</span>
+            <button class="sys-btn sm invert" id="genRiskProblemBtn">NEW EXAM MATH PROBLEM →</button>
+          </div>
+          <div class="panel-body risk-lab-grid">
+            <div>
+              <div class="micro-label">LIVE FORMULA SANDBOX</div>
+              <div class="risk-inputs">
+                <div><label class="micro-label" for="riskAv">ASSET VALUE ($)</label><input type="number" id="riskAv" class="sys-input full" value="150000" step="5000" /></div>
+                <div><label class="micro-label" for="riskEf">EXPOSURE FACTOR (%)</label><input type="number" id="riskEf" class="sys-input full" value="40" min="1" max="100" /></div>
+                <div><label class="micro-label" for="riskAro">ARO (PER YEAR)</label><input type="number" id="riskAro" class="sys-input full" value="0.5" step="0.1" /></div>
+                <div><label class="micro-label" for="riskCost">CONTROL COST ($/YR)</label><input type="number" id="riskCost" class="sys-input full" value="20000" step="1000" /></div>
+              </div>
+              <div class="risk-output" id="riskCalcOutput"></div>
+            </div>
+            <div class="risk-quiz-box">
+              <div class="micro-label">INSTANT RISK MATH DRILL</div>
+              <div id="riskProblemText" style="font-size:12px;margin-bottom:10px;">Click "NEW EXAM MATH PROBLEM" to practice real CompTIA SLE/ALE calculations.</div>
+              <div id="riskProblemActions" class="hidden">
+                <div style="display:flex;gap:8px;margin-bottom:8px;">
+                  <input type="number" id="riskAnswerInput" class="sys-input full" placeholder="Enter ALE in dollars (e.g. 25000)" />
+                  <button class="sys-btn invert sm" id="checkRiskBtn">CHECK</button>
+                </div>
+                <div id="riskProblemFeedback"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">A / EXAM PORTS &amp; PROTOCOLS</span>
+              <span class="panel-meta">TCP / UDP</span>
+            </div>
+            <div class="table-wrap">
+              <table class="spec-table" id="portsTable">
+                <thead>
+                  <tr><th>PORT</th><th>PROTOCOL</th><th>PROTO</th><th>EXAM SECURITY NOTE</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">B / FORMULAS &amp; HIGH-YIELD ACRONYMS</span>
+              <span class="panel-meta">QUICK SPEC</span>
+            </div>
+            <div class="panel-body">
+              <div class="formula-stack">
+                <div class="formula-row"><strong>SLE = AV × EF</strong><span>Single Loss Expectancy = Asset Value × Exposure Factor (%)</span></div>
+                <div class="formula-row"><strong>ALE = SLE × ARO</strong><span>Annualized Loss Expectancy = SLE × Annual Rate of Occurrence</span></div>
+                <div class="formula-row"><strong>RPO / RTO</strong><span>RPO = max acceptable data loss (backup cadence) · RTO = max acceptable downtime</span></div>
+                <div class="formula-row"><strong>MTTR / MTBF</strong><span>MTTR = Mean Time To Repair · MTBF = Mean Time Between Failures</span></div>
+                <div class="formula-row"><strong>SYMMETRIC VS ASYMMETRIC</strong><span>Symmetric (AES, ChaCha20): 1 key, fast bulk encryption. Asymmetric (RSA, ECC, DH): key pair, slower, used for key exchange &amp; signatures.</span></div>
+                <div class="formula-row"><strong>DIGITAL SIGNATURE</strong><span>Hash data → Encrypt hash with <em>Sender's Private Key</em> → Verify with <em>Sender's Public Key</em> (Integrity + Auth + Non-repudiation).</span></div>
+              </div>
+
+              <div class="micro-label" style="margin-top: 18px;">ACRONYM INDEX</div>
+              <div class="acronym-list" id="acronymList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW 7: EXAM-MORNING CRAM SHEET -->
+      <section class="view" id="view-cram">
+        <div class="sheet-header">
+          <div>
+            <div class="index-kicker">07 / PERSONAL BOOKMARKS · EXAM-MORNING REVIEW SHEET</div>
+            <h1 class="display-title">CRAM SHEET</h1>
+            <p class="lead-copy">Every tricky question you star with [★ CRAM] plus your missed questions — print or review right before test day.</p>
+          </div>
+          <div class="sheet-actions">
+            <button class="sys-btn" id="autoPopulateCramBtn">IMPORT ALL MISSED QUESTIONS</button>
+            <button class="sys-btn invert" id="printCramBtn">PRINT / SAVE PDF</button>
+          </div>
+        </div>
+
+        <div id="cramContent"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM UTILITARIAN STATUS BAR -->
+    <footer class="sys-footer">
+      <div class="footer-left">
+        <span>SECPLUS.SYS™ · ARCHIVAL EXAM PREP</span>
+        <span class="sep">|</span>
+        <span id="footerStatus">LOCAL STORAGE SYNCED</span>
+      </div>
+      <div class="footer-right">
+        <button class="ftr-btn" id="exportBtn">EXPORT JSON</button>
+        <label class="ftr-btn">
+          IMPORT JSON
+          <input type="file" id="importInput" accept="application/json" hidden />
+        </label>
+        <button class="ftr-btn signal" id="resetBtn">RESET DATA</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
